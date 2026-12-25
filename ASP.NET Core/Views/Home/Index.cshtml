@@ -32,7 +32,7 @@
 
 @using (Html.DevExtreme().NamedTemplate("datagrid-template")) {
     @(Html.DevExtreme().DataGrid()
-            .DataSource(new JS("customers"))
+            .DataSource(SampleData.Customers)
             .Columns(c =>
             {
                 c.Add().DataField("CompanyName");
@@ -46,8 +46,8 @@
 
 @using (Html.DevExtreme().NamedTemplate("chart-template")) {
     @(Html.DevExtreme().Chart()
-            .DataSource(new JS("populationData"))
-            .Series(s => s.Add().Type(SeriesType.Bar))
+            .DataSource(SampleData.PopulationData)
+            .Series(s => s.Add().Type(SeriesType.Bar).ArgumentField("Arg").ValueField("Val"))
             .Title("World Population by Decade")
         )
 }
@@ -134,7 +134,11 @@
 
 @using (Html.DevExtreme().NamedTemplate("scheduler-template")) {
     @(Html.DevExtreme().Scheduler()
-        .DataSource(new JS("appointments"))
+        .DataSource(SampleData.Appointments)
+        .TextExpr("Text")
+        .StartDateExpr("StartDate")
+        .EndDateExpr("EndDate")
+        .AllDayExpr("AllDay")
         .Views(new[] {
             SchedulerViewType.Week,
             SchedulerViewType.Month
@@ -145,7 +149,3 @@
         .Height(600)
     )
 }
-
-<script src="~/js/data/customers.js"></script>
-<script src="~/js/data/populationData.js"></script>
-<script src="~/js/data/appointments.js"></script>
