@@ -1,5 +1,5 @@
 import './App.css';
-import 'devextreme/dist/css/dx.material.blue.light.compact.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.compact.css';
 import TabPanel, { Item } from 'devextreme-react/tab-panel';
 import DataGrid from 'devextreme-react/data-grid';
 import Chart, { Series } from 'devextreme-react/chart';
