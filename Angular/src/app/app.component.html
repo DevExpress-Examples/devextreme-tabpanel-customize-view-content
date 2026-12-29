@@ -1,6 +1,6 @@
 <div class="default-style">
   <dx-tab-panel [animationEnabled]="true" [swipeEnabled]="true" [width]="800">
-    <dxi-item title="Data Grid" icon="rowfield">
+    <dxi-tab-panel-item title="Data Grid" icon="rowfield">
       <div *dxTemplate>
         <dx-data-grid
           [dataSource]="customers"
@@ -8,27 +8,27 @@
         >
         </dx-data-grid>
       </div>
-    </dxi-item>
+    </dxi-tab-panel-item>
 
-    <dxi-item title="Chart" icon="chart">
+    <dxi-tab-panel-item title="Chart" icon="chart">
       <div *dxTemplate>
         <dx-chart
           title="World Population by Decade"
           [dataSource]="populationData"
         >
-          <dxi-series type="bar"></dxi-series>
+          <dxi-chart-series type="bar"></dxi-chart-series>
         </dx-chart>
       </div>
-    </dxi-item>
+    </dxi-tab-panel-item>
 
-    <dxi-item title="Form" icon="floppy">
+    <dxi-tab-panel-item title="Form" icon="floppy">
       <div *dxTemplate>
         <dx-form [colCount]="2" [formData]="employee">
-          <dxi-item
+          <dxi-form-item
             dataField="FirstName"
             [editorOptions]="{ disabled: true }"
-          ></dxi-item>
-          <dxi-item
+          ></dxi-form-item>
+          <dxi-form-item
             dataField="Position"
             editorType="dxSelectBox"
             [editorOptions]="{
@@ -37,47 +37,47 @@
               value: '',
             }"
           >
-            <dxi-validation-rule
+            <dxi-form-validation-rule
               type="required"
               message="Position is required"
-            ></dxi-validation-rule>
-          </dxi-item>
-          <dxi-item
+            ></dxi-form-validation-rule>
+          </dxi-form-item>
+          <dxi-form-item
             dataField="LastName"
             [editorOptions]="{ disabled: true }"
-          ></dxi-item>
-          <dxi-item
+          ></dxi-form-item>
+          <dxi-form-item
             dataField="HireDate"
             editorType="dxDateBox"
             [editorOptions]="{ value: null, width: '100%' }"
           >
-            <dxi-validation-rule
+            <dxi-form-validation-rule
               type="required"
               message="Hire date is required"
-            ></dxi-validation-rule>
-          </dxi-item>
-          <dxi-item
+            ></dxi-form-validation-rule>
+          </dxi-form-item>
+          <dxi-form-item
             dataField="BirthDate"
             editorType="dxDateBox"
             [editorOptions]="{ disabled: true, width: '100%' }"
-          ></dxi-item>
-          <dxi-item dataField="Address"></dxi-item>
-          <dxi-item
+          ></dxi-form-item>
+          <dxi-form-item dataField="Address"></dxi-form-item>
+          <dxi-form-item
             dataField="Notes"
             editorType="dxTextArea"
             [editorOptions]="{ height: 90 }"
             [colSpan]="2"
-          ></dxi-item>
-          <dxi-item
+          ></dxi-form-item>
+          <dxi-form-item
             dataField="Phone"
             [editorOptions]="{ mask: '+1 (X00) 000-0000', maskRules: rules }"
-          ></dxi-item>
-          <dxi-item dataField="Email"></dxi-item>
+          ></dxi-form-item>
+          <dxi-form-item dataField="Email"></dxi-form-item>
         </dx-form>
       </div>
-    </dxi-item>
+    </dxi-tab-panel-item>
 
-    <dxi-item title="Scheduler" icon="event" badge="1">
+    <dxi-tab-panel-item title="Scheduler" icon="event" badge="1">
       <div *dxTemplate>
         <dx-scheduler
           [dataSource]="appointmentsData"
@@ -89,6 +89,6 @@
         >
         </dx-scheduler>
       </div>
-    </dxi-item>
+    </dxi-tab-panel-item>
   </dx-tab-panel>
 </div>
